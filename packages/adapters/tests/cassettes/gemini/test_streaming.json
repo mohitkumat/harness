@@ -1,0 +1,34 @@
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "Count from 1 to 5, separated by spaces."
+            }
+          ],
+          "role": "user"
+        }
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 4000
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are a terse test assistant. Follow instructions exactly."
+          }
+        ],
+        "role": "user"
+      }
+    },
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "method": "POST",
+    "path": "/v1/models/gemini-3.8-flash:streamGenerateContent?alt=sse",
+    "response": "data: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"1 2 3 4 5\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 25,\"candidatesTokenCount\": 9,\"totalTokenCount\": 156,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 25}],\"thoughtsTokenCount\": 122,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.8-flash\",\"responseId\": \"FCcZa-PwIqywz7sP3OacgQ0\"}\r\n\r\ndata: {\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"Ev4ECvsEAVjVB3tI5WJe+QCmY9AoxfoSR/U7eBLclu6l5oWuS0sCFpHj1vDneUpLxLU7yX6INtJDcUC+QDPvNS6U8V2vPc/3I1FzbMPvETX3o5audRcEDxywDPlXZ/j6b2evBArlCJNmoOhzY/BTo1gR4jZei8sQW8mNqv0jcV4BymmQ4doyZYusnBGR2luz09nvAJwg9eCcgzbbiFVbguJzuAIfx/dxWkdBykx1ncpwVjC7DmemGPid4ihKMvzoEgxUqVGnoAE0geWrJorhZYlW99cUlQcsr5bdJuntM/i1YPRjY9BSPoQRwk/3siIkc4KqKx6AmOEZZmCFY6h4VkhwJoM+4HeIFikFAXdZgIKbgIAzy2GxSsj9uO3Ucs5qMzhOWEhBnX/3fHV9aEYsRaW27FaMgu8ZRdx90yMYZ8g3m/tCDv+jXZUERjnp70dQ8CqnUWcl6aJyIXxkqOWVqR+8MSvRXjC0xHjLlEhQaY2XfMpXO0sVVbl8GPKwsVsAMnPwnbYMQoLVI/mZEQz5MXaBwXAYQPPXp5cFYOh5M8hTtHdo5xRpBwQ7MQiwa719V7uAliYGLiuHOt4EvMGnS537QUBQ8igswTPWpyNwaFp3Y3wzw9/AAeWkAHNy+61Ziv7tgQ5uZLBjBE0LzpavxMp768U95kiX5oonn6nNzB2+T0vL1qciAb6AphacPlu3ncPnNciNX0lg38lOfcwuhB/glTFFRElckpWXF1FKxFAhlXKAOFRdtQVi6HpzSub1BEa9/BdERFVNvViBbTUNFZpKD4poTxbQyKU8+YSHEicFhNcbSUZnREL7hradHkQvUD57nVnfjVN0UGmDHixmmTU=\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 25,\"candidatesTokenCount\": 9,\"totalTokenCount\": 156,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 25}],\"thoughtsTokenCount\": 122,\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.8-flash\",\"responseId\": \"FCcZa-PwIqywz7sP3OacgQ0\"}\r\n\r\n",
+    "status": 200
+  }
+]

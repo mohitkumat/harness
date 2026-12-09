@@ -59,6 +59,11 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("HARNESS_ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY"),
         description="Read from the env or .env. Never logged or emitted in events.",
     )
+    gemini_api_key: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("HARNESS_GEMINI_API_KEY", "GEMINI_API_KEY"),
+        description="Read from the env or .env. Never logged or emitted in events.",
+    )
     api_key: SecretStr | None = Field(
         default=None,
         description="Key for a non-Anthropic endpoint (local servers need none). Never logged.",

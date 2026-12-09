@@ -1,0 +1,62 @@
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "Get the weather for Paris and for Tokyo. Call the tool for both cities at once, in a single response."
+            }
+          ],
+          "role": "user"
+        }
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 4000
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are a terse test assistant. Follow instructions exactly."
+          }
+        ],
+        "role": "user"
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO"
+        }
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Get the current weather for one city.",
+              "name": "get_weather",
+              "parameters_json_schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "city": {
+                    "description": "City name, e.g. Paris",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "method": "POST",
+    "path": "/v1/models/gemini-3.8-flash:generateContent",
+    "response": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"functionCall\": {\n              \"name\": \"get_weather\",\n              \"args\": {\n                \"city\": \"Paris\"\n              },\n              \"id\": \"call_1805306613607952692\"\n            },\n            \"thoughtSignature\": \"EtgDCtUDAVjVB3v934Yq0vTkB5+PTgXTZhaxro2pVUzWV/zgN2tAryjn7T8lJMyhoqxY7W5sp3UXbXA/Z1jRVf0Q4+L0s/q+iTikM2S/31VuQQ4XVjQZKOQZyae/YJCZHJ+MH+Ebo+pcdC+JFvbfro2TlrN/4Affwu8enyWeg1XVCctB4qcUalQSXdPnaZJKo14ShAjj2NqzEuCaL0Z8pvNqCeWC2ZDZTTytfFa+JjjqP5OqEjPaY2BrYwlRjOXjnaGBw0jso0+zeSlwOSz0FRA/8ajhN1SbJBlib5X7KiNv/bBaCclNZ4Mhs0tNyHnnvgmxZcKyu7NRHD2BX3pqt4CtbqicI+MU7xv8u82v0g5+swum/mu6HAwB7thzl6HVvOOuXlRjJO4fu1A6wW5T6pP/FEQnjAiwX5Z5kT7+uwll4exVT+aEP6fGVFMvEtWKoAhcgItIW++FW8txvAUUeABL2bZZAsmSjO0IVoVbmhwINMeeFuDdFCB1n58+PziKhYH3BjIaCPj3pN39O1M9bEjJhiSAdxLggREBvkRLvTlJ1XbwvgcnLKei2zyLPa8PFbmjfZl+dPLNfW755aV1H2o6d+0HhEMmnOO1fEnU50GV7NWNKH/IIKWVFA==\"\n          },\n          {\n            \"functionCall\": {\n              \"name\": \"get_weather\",\n              \"args\": {\n                \"city\": \"Tokyo\"\n              },\n              \"id\": \"call_1805306613607955745\"\n            }\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0,\n      \"finishMessage\": \"Model generated function call(s).\"\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 94,\n    \"candidatesTokenCount\": 32,\n    \"totalTokenCount\": 203,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 94\n      }\n    ],\n    \"thoughtsTokenCount\": 77,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.8-flash\",\n  \"responseId\": \"YyYZa8biFtCJqfkPg43jsQo\"\n}\n",
+    "status": 200
+  }
+]

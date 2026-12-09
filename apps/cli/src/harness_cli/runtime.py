@@ -40,6 +40,7 @@ def build_adapter(settings: Settings, model: str | None = None) -> ModelAdapter:
             base_url=settings.base_url,
             api_key=settings.api_key,
             anthropic_api_key=settings.anthropic_api_key,
+            gemini_api_key=settings.gemini_api_key,
             effort=settings.effort,
             max_output_tokens=settings.max_output_tokens,
             idle_timeout_s=settings.model_idle_timeout_s,

@@ -5,6 +5,7 @@ description = "Model adapters: translate canonical types to/from each provider. 
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=1.11.0",
+    "google-genai>=3.8.0",  # Gemini SDK; httpx2-based and takes a custom client, so cassettes work
     "harness-core",
     "openai>=3.35.1",  # Chat Completions SDK for OpenAI-compatible servers (Ollama, vLLM); httpx2-based, so cassettes work
 ]

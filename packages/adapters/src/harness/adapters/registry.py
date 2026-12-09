@@ -10,6 +10,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
 from harness.adapters.anthropic import AnthropicAdapter, AnthropicConfig, Effort
+from harness.adapters.gemini import GeminiAdapter, GeminiConfig
 from harness.adapters.openai_compat import (
     DEFAULT_BASE_URL,
     OpenAICompatAdapter,
@@ -18,7 +19,7 @@ from harness.adapters.openai_compat import (
 from harness.adapters.prompt_tools import PromptToolsAdapter
 from harness.core import ModelAdapter
 
-Provider = Literal["anthropic", "openai_compat"]
+Provider = Literal["anthropic", "openai_compat", "gemini"]
 
 
 class AdapterSpec(BaseModel):
@@ -33,6 +34,10 @@ class AdapterSpec(BaseModel):
     anthropic_api_key: SecretStr | None = Field(
         default=None,
         description="Used for Anthropic only, so a Claude key is never sent to another endpoint.",
+    )
+    gemini_api_key: SecretStr | None = Field(
+        default=None,
+        description="Used for Gemini only, so a Gemini key is never sent to another endpoint.",
     )
     max_output_tokens: int = Field(default=64_000, gt=0)
     effort: Effort | None = Field(default=None, description="Anthropic only.")
@@ -74,3 +79,11 @@ def _build_provider(spec: AdapterSpec) -> ModelAdapter:
                 native_tools=spec.native_tools,
             )
             return OpenAICompatAdapter(config.model_copy(update=idle))
+        case "gemini":
+            config = GeminiConfig(
+                model=spec.model,
+                api_key=spec.api_key or spec.gemini_api_key,
+                base_url=spec.base_url,
+                max_output_tokens=spec.max_output_tokens,
+            )
+            return GeminiAdapter(config.model_copy(update=idle))

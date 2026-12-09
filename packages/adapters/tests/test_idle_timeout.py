@@ -12,6 +12,7 @@ import pytest
 
 from harness.adapters import AdapterSpec, build_adapter
 from harness.adapters.anthropic import AnthropicAdapter, AnthropicConfig
+from harness.adapters.gemini import GeminiAdapter, GeminiConfig
 from harness.adapters.openai_compat import OpenAICompatAdapter, OpenAICompatConfig
 from harness.core import Message, ModelAdapter, ModelError, ModelRequest, collect_stream
 
@@ -45,8 +46,15 @@ def openai_compat_adapter(base_url: str) -> ModelAdapter:
     )
 
 
+def gemini_adapter(base_url: str) -> ModelAdapter:
+    return GeminiAdapter(
+        GeminiConfig(api_key="k", base_url=base_url, max_retries=0, idle_timeout_s=IDLE)  # pyright: ignore[reportArgumentType]
+    )
+
+
 ADAPTERS: dict[str, Callable[[str], ModelAdapter]] = {
     "anthropic": anthropic_adapter,
+    "gemini": gemini_adapter,
     "openai_compat": openai_compat_adapter,
 }
 
@@ -73,15 +81,15 @@ async def test_stalled_call_fails_fast_and_retryable(
     assert time.monotonic() - started < IDLE + 2
 
 
-@pytest.mark.parametrize("provider", ["anthropic", "openai_compat"])
+@pytest.mark.parametrize("provider", ["anthropic", "gemini", "openai_compat"])
 def test_spec_idle_timeout_reaches_the_config(provider: str) -> None:
-    spec = AdapterSpec(provider=provider, model="m", idle_timeout_s=12.5)  # pyright: ignore[reportArgumentType]
+    spec = AdapterSpec(provider=provider, model="m", idle_timeout_s=12.5, api_key="k")  # pyright: ignore[reportArgumentType]
     adapter = build_adapter(spec)
-    assert isinstance(adapter, AnthropicAdapter | OpenAICompatAdapter)
+    assert isinstance(adapter, AnthropicAdapter | GeminiAdapter | OpenAICompatAdapter)
     assert adapter.config.idle_timeout_s == 12.5
 
     default = build_adapter(spec.model_copy(update={"idle_timeout_s": None}))
-    assert isinstance(default, AnthropicAdapter | OpenAICompatAdapter)
+    assert isinstance(default, AnthropicAdapter | GeminiAdapter | OpenAICompatAdapter)
     assert (
         default.config.idle_timeout_s == type(default.config).model_fields["idle_timeout_s"].default
     )

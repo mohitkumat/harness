@@ -1,0 +1,34 @@
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "Reply with exactly the word: pong"
+            }
+          ],
+          "role": "user"
+        }
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 4000
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are a terse test assistant. Follow instructions exactly."
+          }
+        ],
+        "role": "user"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "method": "POST",
+    "path": "/v1/models/gemini-3.8-flash:generateContent",
+    "response": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"pong\",\n            \"thoughtSignature\": \"EsgECsUEAVjVB3uYbggUvicL7woDvNcDwZLIX+wxgyMvlG4ZQRwEeofBRLjSeYxEBQe3Cw8/uEqGop8A96ncIczkDlnlDl5ON3sbBAa2wAKh1DCRE8u8Yq4jqvtw9wHgJyMCJlLuMmdpFRbQbSjczWXU/ARZwwzPtnunZxwzr8aPCMzkmxWA47WfEy2D2wuUmKOXAuvrj8YX0U5Ne0UwholmJsgjpJkFSISdy37FUJOk9nXM7M6rVKydt+A6nLJbmPazhrWU4j3TFjV+1U/Qk96Ljt+FObckuJu3E3WjBqQrcyNNJa73cmESn/RKB1vUm5joaKdVs8pCyjSwQo61jznSUvYR4nCDuBXvOs1Oh2BQDESe1B8NwNt6GOLPtF4wp1Ona1ZFORgdLBcIXTnklTchI0rXPEypEtV5z/i+6fj144huuz/nrFMXISq2Dci6OQis9q/iy8x9iZtUPKGN3AvVhOu1PyQV6mo4fq1+FKJwsUWfzibotN7RypvE/5PCFDf9S/VEOyORtBqq/DO23pjDTonaDH1sEMcotcSknfLb4GcrlDa4h6pUCM3WmFaaVfdYqfexAySSPTadDkYDAJX+qC2+HC8SmBWgMFE+8JU8Tf9Ig+WJ6mL3iyCBwm7e2AWkqFIYokGUEH2YVsGdQdQPo5OM6buZPnBhvntXkxQVmoFU+bEeoWMNxsTy8cou8lDeS5qydagphhIugIgXWk/ziLXVcQT2tsd/bcfrNacdahAdRBJi3t0cMo8KV4Z4qGqeQJ7ZZE7gnrc=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 20,\n    \"totalTokenCount\": 123,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 20\n      }\n    ],\n    \"thoughtsTokenCount\": 103,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.8-flash\",\n  \"responseId\": \"ziUZa-WdFuyRmNMPxJvkqAE\"\n}\n",
+    "status": 200
+  }
+]
