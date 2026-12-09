@@ -8,7 +8,7 @@ against its recorded cassette ``tests/cassettes/<adapter>/<test>.json``.
   real credentials, e.g. ``ANTHROPIC_API_KEY`` in ``.env``). ``openai_compat`` records against a
   local server: ``HARNESS_CONTRACT_OPENAI_BASE_URL`` (default Ollama) and
   ``HARNESS_CONTRACT_OPENAI_MODEL`` (default ``qwen2.5:7b``). ``prompt_tools`` is the prompt-based
-fallback (ADR 0006) over that same local model.
+fallback (ADR 0006) over that same local model. ``gemini`` needs ``GEMINI_API_KEY``.
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ import openai
 import pytest
 
 from harness.adapters.anthropic import AnthropicAdapter, AnthropicConfig
+from harness.adapters.gemini import GeminiAdapter, GeminiConfig
 from harness.adapters.openai_compat import DEFAULT_BASE_URL, OpenAICompatAdapter, OpenAICompatConfig
 from harness.adapters.prompt_tools import PromptToolsAdapter
 from harness.adapters.testing import CassetteTransport
@@ -65,13 +66,21 @@ def _prompt_tools(transport: CassetteTransport, model: str | None) -> ModelAdapt
     )
 
 
+def _gemini(transport: CassetteTransport, model: str | None) -> ModelAdapter:
+    # Replay needs no key, but the SDK refuses to start without one.
+    key = None if os.environ.get("HARNESS_RECORD") == "1" else "replay-no-key"
+    config = GeminiConfig(max_retries=0, max_output_tokens=4_000, api_key=key)  # pyright: ignore[reportArgumentType]
+    if model is not None:
+        config = config.model_copy(update={"model": model})
+    return GeminiAdapter(config, transport=transport)
+
+
 FACTORIES: dict[str, AdapterFactory] = {
     "anthropic": _anthropic,
+    "gemini": _gemini,
     "openai_compat": _openai_compat,
     "prompt_tools": _prompt_tools,
 }
-
-# TODO(phase-2): register the gemini factory.
 
 
 @pytest.fixture(params=sorted(FACTORIES))

@@ -1,0 +1,34 @@
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "Say hi."
+            }
+          ],
+          "role": "user"
+        }
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 4000
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are a terse test assistant. Follow instructions exactly."
+          }
+        ],
+        "role": "user"
+      }
+    },
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "method": "POST",
+    "path": "/v1/models/gemini-3.8-flash:generateContent",
+    "response": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"Hi.\",\n            \"thoughtSignature\": \"EvkDCvYDAVjVB3usLz5JiVx63jEq5CQ1v13CKplXA2MCWr9DtcDSJs9mojAKMDbTEbnOraB1XT71tPb8EC53BpTpI54X9TcFqQFOTKeY7ixgfN0Yz4CwfEDH8zLpLSmooPG5rOa8uEf4B9cwcE5kJsIx3pDCm7iMHfPMMPCh9yrV7oedN3pZ9yHdq++lgjRakan1V7Zw0/2XDxJ1PX78xwLXb1a+HPQd6tOvigXYDUOPrUuhTLIyEXbnb6feQhlnGygk/3ZKd222pDmpymKTO2ZL6NVWbAklcyWh/fBj8mkF6h984/iOTi/c3rCWIReZnYz5TWL1eeTUKm8IvTP6z9N3duB+ytDoqVCoYsNOrs5JavEG0v7eBlu3dIwPuHIcgkISBstmi+Vt0AyMCTsyzRLD+R1KOk6m2YppNZbV9tsHNjnk98+tbBd+O01kO1teAGhKpPy4B/BX8sks4WPqBWSEbaEYsweBobdaGXhq2zyDJUBLI1HAAD5hzUGfnAhIJHU16t1WhMo3ocLNxo9H8uw/5n4aeDEDQXFY7lfMutJt0bj0nuVSsqSbMypjeWpt3U3KyIpeb6hwcVHTM401VwFYjoT9qrpV73h9/3d0+mTR/2AR6c6wc3KjIBOjG+Zmt6Crtk2/2LEh/MURqAwjK9sG5dKbOZnvF7ZTMQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 16,\n    \"candidatesTokenCount\": 1,\n    \"totalTokenCount\": 106,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 16\n      }\n    ],\n    \"thoughtsTokenCount\": 89,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.8-flash\",\n  \"responseId\": \"hC8Za-KvAtvFjuMPl7rgiQg\"\n}\n",
+    "status": 200
+  }
+]

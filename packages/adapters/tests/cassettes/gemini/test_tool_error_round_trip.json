@@ -1,0 +1,151 @@
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "What's the weather in Paris? Use the tool. If it fails, say 'unavailable'."
+            }
+          ],
+          "role": "user"
+        }
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 4000
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are a terse test assistant. Follow instructions exactly."
+          }
+        ],
+        "role": "user"
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO"
+        }
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Get the current weather for one city.",
+              "name": "get_weather",
+              "parameters_json_schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "city": {
+                    "description": "City name, e.g. Paris",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "method": "POST",
+    "path": "/v1/models/gemini-3.8-flash:generateContent",
+    "response": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"functionCall\": {\n              \"name\": \"get_weather\",\n              \"args\": {\n                \"city\": \"Paris\"\n              },\n              \"id\": \"call_11624476147972515335\"\n            },\n            \"thoughtSignature\": \"EtQCCtECAVjVB3v1nmBfAzRg7gu0XmV2VDRu09nUaMw6wbu6IaE5IRdoinDwTccpDZ9XHaaf6zhO4R9WUoXp0z5So10tiYKppqmN9WM5ETiGaColTXaAVUh4d4lyjWejxqa1ZKUE6zEQ94Q+1VU7/Y6nIJV9PvRQ97y5+k1PtdTDUVho5jEtL0HVCFBqBKRgGEG1biUk0ouwHA2JuQYqKqgTylX/IvLjcr06p/LhiNA41VREV44EbLuWl00Q+Rlgq7AHyWgd13Rufnd5PCOjn3LMPZsxTpqoli+5jb4vrb56BITFdB6ltCZr8FSwHOAeerJSRoezg2im4mItbCZvmeiyClfxX1mxxZfmmuMs4dln/5mvGUR4xAlBgU8xmZVHUXk0Gg+AWTsxcRi9e6bmAcxEXXbfwUB2260pC71PN6fipFG0uo7L9bb+X+MRF7eYwsqcaoOpNA==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0,\n      \"finishMessage\": \"Model generated function call(s).\"\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 91,\n    \"candidatesTokenCount\": 16,\n    \"totalTokenCount\": 150,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 91\n      }\n    ],\n    \"thoughtsTokenCount\": 43,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.8-flash\",\n  \"responseId\": \"2iYZa_selbKY0w-g6qPRCQ\"\n}\n",
+    "status": 200
+  },
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "What's the weather in Paris? Use the tool. If it fails, say 'unavailable'."
+            }
+          ],
+          "role": "user"
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "args": {
+                  "city": "Paris"
+                },
+                "id": "call_11624476147972515335",
+                "name": "get_weather"
+              },
+              "thoughtSignature": "EtQCCtECAVjVB3v1nmBfAzRg7gu0XmV2VDRu09nUaMw6wbu6IaE5IRdoinDwTccpDZ9XHaaf6zhO4R9WUoXp0z5So10tiYKppqmN9WM5ETiGaColTXaAVUh4d4lyjWejxqa1ZKUE6zEQ94Q-1VU7_Y6nIJV9PvRQ97y5-k1PtdTDUVho5jEtL0HVCFBqBKRgGEG1biUk0ouwHA2JuQYqKqgTylX_IvLjcr06p_LhiNA41VREV44EbLuWl00Q-Rlgq7AHyWgd13Rufnd5PCOjn3LMPZsxTpqoli-5jb4vrb56BITFdB6ltCZr8FSwHOAeerJSRoezg2im4mItbCZvmeiyClfxX1mxxZfmmuMs4dln_5mvGUR4xAlBgU8xmZVHUXk0Gg-AWTsxcRi9e6bmAcxEXXbfwUB2260pC71PN6fipFG0uo7L9bb-X-MRF7eYwsqcaoOpNA=="
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "parts": [
+            {
+              "functionResponse": {
+                "id": "call_11624476147972515335",
+                "name": "get_weather",
+                "response": {
+                  "error": "weather service is down"
+                }
+              }
+            }
+          ],
+          "role": "user"
+        }
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 4000
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are a terse test assistant. Follow instructions exactly."
+          }
+        ],
+        "role": "user"
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO"
+        }
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Get the current weather for one city.",
+              "name": "get_weather",
+              "parameters_json_schema": {
+                "additionalProperties": false,
+                "properties": {
+                  "city": {
+                    "description": "City name, e.g. Paris",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "type": "object"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "method": "POST",
+    "path": "/v1/models/gemini-3.8-flash:generateContent",
+    "response": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"unavailable\",\n            \"thoughtSignature\": \"Er4CCrsCAVjVB3uyt0vOEJ05c7G0b8Z21jazIVD+Hfwb2RXOIUfx6jReCj3Y4Zzp59nWuF9fQBbRm3JJYs2egxDeWkO/j044dTFqtC4mHqPG93whwaAwmMHZysIDc96Wy0APOzWGWAOzT2rRXVWAsTuRO66LjSJBT/q8aFDZSl+bI6GunmDolkjZx2Uc0Gw7eoWchkFJAip8w+GdcHR5nFDAE0flS0onXQHeA4giYV2vNps3Dt4lTnWXkHGRS2Q5OQn2nzXRO/Jd1wy4Zze5ToFGU2tGVImOFGYOdMxooETc/WBt7SlUTlKIfydfcHzQW3aaiouowld0kFFIXJG6KeCyFuiXwcLiskA15SPIXjPs7lWO2JEKhD+W3rsj6QuS6eOk3mAVV5JT2Q7/hCOxdzsvXEwyPK6fYeDGr0TaKx+/\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 167,\n    \"candidatesTokenCount\": 1,\n    \"totalTokenCount\": 201,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 167\n      }\n    ],\n    \"thoughtsTokenCount\": 33,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.8-flash\",\n  \"responseId\": \"9iYZa6eHI5eIqfkPspDaiQw\"\n}\n",
+    "status": 200
+  }
+]

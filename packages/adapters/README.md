@@ -7,6 +7,7 @@ provider-specific code may live. May import `harness.core` only (CLAUDE.md §3).
 |---|---|---|
 | Anthropic (Claude) | `harness.adapters.anthropic` | [docs/providers/anthropic.md](../../docs/providers/anthropic.md) |
 | OpenAI-compatible (Ollama, vLLM, LM Studio) | `harness.adapters.openai_compat` | [docs/providers/openai_compat.md](../../docs/providers/openai_compat.md) |
+| Gemini (Google AI Studio) | `harness.adapters.gemini` | [docs/providers/gemini.md](../../docs/providers/gemini.md) |
 | Prompt-based tool calling (wraps any adapter) | `harness.adapters.prompt_tools` | [ADR 0006](../../docs/adr/0006-prompt-based-tool-calling-fallback.md) |
 
 Apps pick one by config through `harness.adapters.build_adapter(AdapterSpec(provider=...))`, the
@@ -20,4 +21,4 @@ Contract suite: `tests/contract/`. Every adapter registers a factory in `FACTORI
 text reply, single and parallel tool calls, tool-error round trip, streaming, usage reporting
 and error mapping. Record cassettes with `just record TEST=packages/adapters/tests/contract`.
 
-`openai_compat/` was brought forward from Phase 2 ([ADR 0005](../../docs/adr/0005-openai-compat-adapter-in-phase-1.md)). Coming in Phase 2: `gemini/`.
+`openai_compat/` was brought forward from Phase 2 ([ADR 0005](../../docs/adr/0005-openai-compat-adapter-in-phase-1.md)).
